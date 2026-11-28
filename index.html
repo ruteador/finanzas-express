@@ -770,8 +770,8 @@
       <!-- Registro Unificado: 3 Momentos + Facturas/Impuestos + Vista 30 Días -->
       <div class="card">
         <h3>2. Registro de Gastos (3 Momentos + Planilla de 30 Días)</h3>
-        <p><strong>Todo lo que sale entra aquí. Sin excepciones.</strong><br />No es solo el café al paso ni solo la factura de luz: es el supermercado, el combustible, la ferretería, el delivery, la cuota o ese gasto "chico" que juraste que no pesaba. Si no lo anotas, no existe en tu mapa y vas a seguir inventando excusas a fin de mes.</p>
-        <p>Esperar hasta la noche para recordar todo suele terminar en olvidos y en un <em>"mañana lo hago bien"</em>. Registrar en <strong>tres momentos cortos</strong> (<strong>Mañana</strong>, <strong>Mediodía / Tarde</strong> y <strong>Noche</strong>) toma segundos cuando pasa y evita que llegues de noche a negociar con tu memoria. Sin registro real no hay control real.</p>
+        <p><strong>Todo lo que sale entra aquí. Sin excepciones.</strong><br />No es solo el café al paso ni solo la factura de luz: es el supermercado, el combustible, la ferretería, el delivery, la cuota o ese gasto <strong>pequeño</strong> que juraste que no pesaba. Si no lo anotas, no existe en tu mapa y vas a seguir inventando excusas a fin de mes.</p>
+        <p>Esperar hasta la noche para recordar todo suele terminar en olvidos y en un <em>"mañana lo hago bien"</em>. Registrar en <strong>tres momentos cortos</strong> (<strong>Mañana</strong>, <strong>Mediodía / Tarde</strong> y <strong>Noche</strong>) toma segundos cuando pasa y evita que llegues de noche a negociar con tu memoria. Usa esta pestaña para los <strong>gastos comunes del día a día</strong>; y cuando se trate de <strong>impuestos, servicios, facturas, pago de tarjeta de crédito, alquiler o cuota fija</strong>, cambia a la pestaña <strong>+ Impuesto / Servicio / Factura</strong> para cargarlo en su lugar. Sin registro real no hay control real.</p>
 
         <div id="d2-edit-banner" class="callout yellow hidden" style="margin-bottom:14px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -821,7 +821,7 @@
             </div>
             <div>
               <label for="d2-fijo-cat">Tipo de pago</label>
-              <select id="d2-fijo-cat">
+              <select id="d2-fijo-cat" onchange="toggleCardRoleField()">
                 <option value="Servicio / Factura">Servicio / Factura (luz, agua, internet...)</option>
                 <option value="Impuesto / Tasa">Impuesto / Tasa</option>
                 <option value="Pago de Tarjeta">Pago de Tarjeta de Crédito</option>
@@ -829,6 +829,22 @@
               </select>
             </div>
           </div>
+
+          <div id="d2-card-role-wrap" class="form-group hidden" style="background:var(--bg-card-inner); border:1px solid var(--border-accent); border-radius:10px; padding:12px 14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+              <label for="d2-card-role" style="margin:0; font-size:14.5px; color:#fff;">Rol de esta tarjeta para el análisis</label>
+              <button type="button" onclick="toggleCardRoleInfo()" aria-label="Información sobre tarjeta principal y secundaria" style="background:rgba(59,130,246,0.18); color:#93c5fd; border:1px solid rgba(96,165,250,0.45); border-radius:999px; width:24px; height:24px; font-size:13px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">ⓘ</button>
+            </div>
+            <select id="d2-card-role">
+              <option value="principal">Tarjeta principal</option>
+              <option value="secundaria">Tarjeta secundaria</option>
+            </select>
+            <div id="d2-card-role-info" class="callout hidden" style="margin:10px 0 0; font-size:13.5px; padding:10px 12px;">
+              <div><strong>Tarjeta principal:</strong> la que usas con mayor frecuencia en tu día a día o defines como eje para simular tu deuda en el Día 3.</div>
+              <div style="margin-top:4px;"><strong>Tarjeta secundaria:</strong> otra tarjeta que usas de forma eventual o puntual (por ejemplo, una que pagas primero este mes por vencimiento) y que registras aquí como gasto, pero no simulas hoy en el Día 3.</div>
+            </div>
+          </div>
+
           <div class="form-group">
             <label for="d2-fijo-desc">Detalle del pago</label>
             <input type="text" id="d2-fijo-desc" placeholder="Ej: Factura de electricidad, resumen de tarjeta, impuesto..." />
@@ -916,7 +932,7 @@
 
       <div class="card">
         <h3>1. Datos de tu tarjeta principal</h3>
-        <p id="d3-card-rule-note" style="font-size:14px; color:var(--text-muted); margin-bottom:14px;">Completa los datos de tu tarjeta para simular su costo real a 12 meses. Si registraste un pago de tarjeta como servicio/factura en el Día 2, ese movimiento define la tarjeta y el monto de pago mensual tomado de allí (si necesitas cambiarlo o usar otra tarjeta, modifícalo o reemplázalo en el Día 2).</p>
+        <p id="d3-card-rule-note" style="font-size:14px; color:var(--text-muted); margin-bottom:14px;">Para simular una tarjeta en el Día 3, primero debe estar registrada como <strong>Pago de Tarjeta de Crédito</strong> en el Día 2. Completa los campos restantes para ver la proyección a 12 meses.</p>
         <div class="form-grid">
           <div>
             <label for="d3-card-name">Nombre de la tarjeta</label>
@@ -930,7 +946,7 @@
 
         <div class="form-grid">
           <div>
-            <label for="d3-rate">Tasa anual total % (CFTEA / CAT / TCEA / CAE / TEA — en Argentina, usa el CFTEA con IVA incluido)</label>
+            <label for="d3-rate">Tasa anual total % (CFTEA con IVA en Argentina / CAT / TCEA / CAE / TEA)</label>
             <input type="number" id="d3-rate" placeholder="Ej: 120" step="0.01" oninput="calcDay3()" />
           </div>
           <div>
@@ -1475,12 +1491,30 @@
 
     let editingExpenseId = null;
 
+    function toggleCardRoleField() {
+      const cat = document.getElementById('d2-fijo-cat').value;
+      const wrap = document.getElementById('d2-card-role-wrap');
+      if (!wrap) return;
+      if (cat === 'Pago de Tarjeta') {
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+        document.getElementById('d2-card-role-info').classList.add('hidden');
+      }
+    }
+
+    function toggleCardRoleInfo() {
+      const info = document.getElementById('d2-card-role-info');
+      if (info) info.classList.toggle('hidden');
+    }
+
     function switchD2Tab(tab) {
       const prevTab = document.getElementById('tab-btn-diario').classList.contains('active') ? 'diario' : 'fijo';
       document.getElementById('tab-btn-diario').classList.toggle('active', tab === 'diario');
       document.getElementById('tab-btn-fijo').classList.toggle('active', tab === 'fijo');
       document.getElementById('d2-form-diario').classList.toggle('hidden', tab !== 'diario');
       document.getElementById('d2-form-fijo').classList.toggle('hidden', tab !== 'fijo');
+      toggleCardRoleField();
 
       // Si está editando y cambia de pestaña para recategorizar, traslada día, descripción y monto automáticamente
       if (editingExpenseId !== null && prevTab !== tab) {
@@ -1509,6 +1543,10 @@
         switchD2Tab('fijo');
         document.getElementById('d2-fijo-day').value = item.day;
         document.getElementById('d2-fijo-cat').value = item.moment || 'Servicio / Factura';
+        toggleCardRoleField();
+        if (item.moment === 'Pago de Tarjeta') {
+          document.getElementById('d2-card-role').value = item.cardRole || 'secundaria';
+        }
         document.getElementById('d2-fijo-desc').value = item.desc;
         document.getElementById('d2-fijo-amount').value = item.amount;
       } else {
@@ -1532,6 +1570,8 @@
       document.getElementById('d2-amount').value = '';
       document.getElementById('d2-fijo-desc').value = '';
       document.getElementById('d2-fijo-amount').value = '';
+      document.getElementById('d2-card-role').value = 'principal';
+      toggleCardRoleField();
     }
 
     function saveDay2Activity() {
@@ -1578,9 +1618,17 @@
         const cat = document.getElementById('d2-fijo-cat').value;
         const desc = document.getElementById('d2-fijo-desc').value.trim();
         const amount = parseFloat(document.getElementById('d2-fijo-amount').value);
+        const cardRole = cat === 'Pago de Tarjeta' ? (document.getElementById('d2-card-role').value || 'principal') : null;
         if (!desc || isNaN(amount) || amount <= 0) {
           alert('Ingresa el detalle del pago y un monto mayor a 0.');
           return;
+        }
+        if (cat === 'Pago de Tarjeta' && cardRole === 'principal') {
+          state.day2.expenses.forEach(exp => {
+            if (exp.kind === 'fijo' && exp.moment === 'Pago de Tarjeta' && exp.id !== editingExpenseId && exp.cardRole === 'principal') {
+              exp.cardRole = 'secundaria';
+            }
+          });
         }
         entry = {
           id: editingExpenseId !== null ? editingExpenseId : Date.now(),
@@ -1588,7 +1636,8 @@
           day,
           moment: cat,
           desc,
-          amount
+          amount,
+          cardRole
         };
       }
 
@@ -1603,6 +1652,8 @@
         document.getElementById('d2-amount').value = '';
         document.getElementById('d2-fijo-desc').value = '';
         document.getElementById('d2-fijo-amount').value = '';
+        document.getElementById('d2-card-role').value = 'principal';
+        toggleCardRoleField();
       }
 
       renderExpenses();
@@ -1696,6 +1747,7 @@
             <div class="record-meta">
               Día ${item.day} • ${item.moment}
               <span class="record-tag ${item.kind === 'fijo' ? 'fijo' : ''}">${item.kind === 'fijo' ? 'Factura / Servicio' : '3 Momentos'}</span>
+              ${item.kind === 'fijo' && item.moment === 'Pago de Tarjeta' ? `<span class="record-tag" style="${item.cardRole === 'principal' ? 'background:rgba(34,197,94,0.18); color:#86efac;' : ''}">${item.cardRole === 'principal' ? 'Tarjeta principal' : 'Tarjeta secundaria'}</span>` : ''}
             </div>
             <div class="record-title">${item.desc}</div>
           </div>
@@ -1740,28 +1792,78 @@
       return { totalPaid, totalInterest, endBalance: balance, months };
     }
 
+    function getDay2TargetCard() {
+      const cardPayments = state.day2.expenses.filter(e => e.kind === 'fijo' && e.moment === 'Pago de Tarjeta');
+      if (cardPayments.length === 0) return null;
+      const principal = cardPayments.find(e => e.cardRole === 'principal');
+      return principal || cardPayments[0];
+    }
+
     function calcDay3() {
-      const activeCardExp = state.day2.expenses.find(e => e.kind === 'fijo' && e.moment === 'Pago de Tarjeta');
-      if (activeCardExp) {
-        document.getElementById('d3-card-name').value = activeCardExp.desc;
-        document.getElementById('d3-custom').value = activeCardExp.amount;
+      const activeCardExp = getDay2TargetCard();
+      const resEl = document.getElementById('d3-results');
+      const cardNameInput = document.getElementById('d3-card-name');
+      const debtInput = document.getElementById('d3-debt');
+      const rateInput = document.getElementById('d3-rate');
+      const feeInput = document.getElementById('d3-fee');
+      const minInput = document.getElementById('d3-min');
+      const customPayInput = document.getElementById('d3-custom');
+
+      if (!activeCardExp) {
+        cardNameInput.value = '';
+        customPayInput.value = '';
+        state.day3.cardName = '';
+        state.day3.customPay = '';
+        cardNameInput.setAttribute('disabled', 'disabled');
+        debtInput.setAttribute('disabled', 'disabled');
+        rateInput.setAttribute('disabled', 'disabled');
+        feeInput.setAttribute('disabled', 'disabled');
+        minInput.setAttribute('disabled', 'disabled');
+        customPayInput.setAttribute('disabled', 'disabled');
+        resEl.innerHTML = '<p>Para hacer la simulación en el Día 3, primero registra un <strong>Pago de Tarjeta de Crédito</strong> dentro de tus gastos del <strong>Día 2</strong> (en <em>+ Impuesto / Servicio / Factura</em>).</p>';
+        refreshCrossDayInsights();
+        persist();
+        return;
       }
-      state.day3.cardName = document.getElementById('d3-card-name').value;
-      state.day3.debt = document.getElementById('d3-debt').value;
-      state.day3.rate = document.getElementById('d3-rate').value;
-      state.day3.fee = document.getElementById('d3-fee').value;
-      state.day3.minPay = document.getElementById('d3-min').value;
-      state.day3.customPay = document.getElementById('d3-custom').value;
+
+      cardNameInput.removeAttribute('disabled');
+      debtInput.removeAttribute('disabled');
+      rateInput.removeAttribute('disabled');
+      feeInput.removeAttribute('disabled');
+      minInput.removeAttribute('disabled');
+      customPayInput.removeAttribute('disabled');
+
+      // Si cambió la tarjeta principal desde la última simulación guardada en Día 3, limpia los datos de simulación anteriores
+      if (state.day3.simulatedCardId && state.day3.simulatedCardId !== activeCardExp.id) {
+        state.day3.debt = '';
+        state.day3.rate = '';
+        state.day3.fee = '';
+        state.day3.minPay = '';
+        debtInput.value = '';
+        rateInput.value = '';
+        feeInput.value = '';
+        minInput.value = '';
+      }
+      state.day3.simulatedCardId = activeCardExp.id;
+
+      cardNameInput.value = activeCardExp.desc;
+      customPayInput.value = activeCardExp.amount;
+      state.day3.cardName = activeCardExp.desc;
+      state.day3.debt = debtInput.value;
+      state.day3.rate = rateInput.value;
+      state.day3.fee = feeInput.value;
+      state.day3.minPay = minInput.value;
+      state.day3.customPay = String(activeCardExp.amount);
 
       const debt = parseFloat(state.day3.debt);
       const rate = parseFloat(state.day3.rate);
       const fee = parseFloat(state.day3.fee) || 0;
       const minPay = parseFloat(state.day3.minPay);
       const customPay = parseFloat(state.day3.customPay) || minPay;
-      const resEl = document.getElementById('d3-results');
 
       if (isNaN(debt) || debt <= 0 || isNaN(rate) || rate < 0 || isNaN(minPay) || minPay <= 0) {
         resEl.innerHTML = '<p>Completa el saldo de deuda, la tasa anual y el pago mínimo para ver cuánto dinero se va solo en intereses y cargos.</p>';
+        refreshCrossDayInsights();
         persist();
         return;
       }
@@ -2120,12 +2222,13 @@
         d3Alert.classList.add('hidden');
       }
 
-      // Day 3 strictly follows the card payment registered in Day 2 when present
+      // Day 3 strictly follows the card payment registered in Day 2
       const d3Prefill = document.getElementById('d3-prefill-box');
       const d3Mismatch = document.getElementById('d3-card-mismatch-box');
       const cardNameInput = document.getElementById('d3-card-name');
       const customPayInput = document.getElementById('d3-custom');
-      const cardExp = state.day2.expenses.find(e => e.kind === 'fijo' && e.moment === 'Pago de Tarjeta');
+      const cardExp = getDay2TargetCard();
+      const allCards = state.day2.expenses.filter(e => e.kind === 'fijo' && e.moment === 'Pago de Tarjeta');
 
       if (cardExp) {
         state.day3.useDay2Payment = true;
@@ -2139,20 +2242,25 @@
         cardNameInput.style.opacity = '0.75';
         customPayInput.style.opacity = '0.75';
 
+        const roleLabel = cardExp.cardRole === 'principal' ? 'Tarjeta principal' : 'Primera tarjeta registrada (sin marca de principal)';
+        const multiNote = allCards.length > 1
+          ? ` Tienes ${allCards.length} pagos de tarjeta registrados en el Día 2; si quieres cambiar cuál es la principal, edita las tarjetas en el Día 2.`
+          : '';
+
         d3Prefill.classList.remove('hidden');
         d3Prefill.innerHTML = `
-          <div class="callout-title">Solo puedes analizar la tarjeta registrada en el Día 2</div>
-          <div>El Día 3 amplía en detalle la información de la tarjeta registrada como pago en el Día 2: <strong>${cardExp.desc}</strong> por <strong>${fmtMoney(cardExp.amount)}</strong>. No se permite cargar ni usar otra tarjeta distinta aquí; si necesitas cambiar de tarjeta o modificar el monto, edita o reemplaza ese pago en el <strong>Día 2</strong>.</div>
+          <div class="callout-title">Tarjeta tomada desde el Día 2 (${roleLabel})</div>
+          <div>Analizando <strong>${cardExp.desc}</strong> con el monto registrado en el Día 2 (<strong>${fmtMoney(cardExp.amount)}</strong>) como pago mensual elegido. No puedes cargar ni usar otra tarjeta distinta aquí; si necesitas cambiar de tarjeta o modificar su rol/monto, hazlo en el <strong>Día 2</strong>.${multiNote}</div>
         `;
         d3Mismatch.classList.add('hidden');
       } else {
         state.day3.useDay2Payment = false;
-        cardNameInput.removeAttribute('readonly');
-        customPayInput.removeAttribute('readonly');
-        cardNameInput.style.opacity = '1';
-        customPayInput.style.opacity = '1';
         d3Prefill.classList.add('hidden');
-        d3Mismatch.classList.add('hidden');
+        d3Mismatch.classList.remove('hidden');
+        d3Mismatch.innerHTML = `
+          <div class="callout-title">Primero registra el pago de tu tarjeta en el Día 2</div>
+          <div>Para hacer la simulación en el Día 3, la tarjeta debe estar cargada como un movimiento de <strong>Pago de Tarjeta de Crédito</strong> en el <strong>Día 2</strong> (dentro de <em>+ Impuesto / Servicio / Factura</em>). Ve al Día 2 para registrarla y define si es <strong>Tarjeta principal</strong> o <strong>Tarjeta secundaria</strong>.</div>
+        `;
       }
 
       // Day 4 alert from Day 1
