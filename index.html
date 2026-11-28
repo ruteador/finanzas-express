@@ -2104,15 +2104,13 @@
         d2Alert.classList.add('hidden');
       }
 
-      // Day 3 alert from Day 1 & Day 2
+      // Day 3 alert from Day 1 (card/minimum payment habits only)
       const d3Alert = document.getElementById('d3-context-alert');
       const d3Notes = [];
       if (c.c4 || c.c8) d3Notes.push('En el Día 1 marcaste uso de cuotas o pago mínimo de tarjeta: presta especial atención a la diferencia entre el Escenario 1 y el Escenario 3.');
-      const totalD2 = state.day2.expenses.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
-      if (totalD2 > 0) d3Notes.push(`Llevas ${fmtMoney(totalD2)} registrados en el Día 2. Revisa cuánto margen real puedes destinar a superar el pago mínimo.`);
       if (d3Notes.length > 0) {
         d3Alert.classList.remove('hidden');
-        d3Alert.innerHTML = `<div class="callout-title">Referencia de tus días anteriores</div><div>${d3Notes.join('<br>')}</div>`;
+        d3Alert.innerHTML = `<div class="callout-title">Referencia de tu diagnóstico del Día 1</div><div>${d3Notes.join('<br>')}</div>`;
       } else {
         d3Alert.classList.add('hidden');
       }
