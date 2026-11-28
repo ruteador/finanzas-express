@@ -717,19 +717,24 @@
       <!-- Actividad del Día 2 -->
       <div class="card">
         <h3>1. Actividad del Día 2: Revisar tus movimientos</h3>
-        <p>Confiar solo en la memoria suele ocultar en qué se fue el dinero. Abre el historial de <strong>todas</strong> tus cuentas, tarjetas y billeteras de los últimos 30 días para ver qué salió sin que lo notaras.</p>
+        <p>Confiar solo en la memoria suele ocultar en qué se fue el dinero. Esta actividad se divide en dos cortes de tiempo claros: primero miras <strong>los últimos 30 días</strong> y después revisas <strong>los últimos 3 meses</strong>.</p>
         <div class="callout">
           <div class="callout-title">Sin presión ni fórmulas rígidas</div>
           <div>Sabemos que revisar extractos en el celular puede ser incómodo o llevar tiempo. Si te resulta más fácil, hazlo con papel y lápiz o en una nota y anota aquí lo principal; hacerlo es por tu propio beneficio, para dejar de avanzar a ciegas.</div>
         </div>
 
-        <div class="form-group">
-          <label for="d2-small-sum">Suma aproximada de gastos pequeños o "que no cuentan" en los últimos 30 días ($)</label>
-          <input type="number" id="d2-small-sum" placeholder="0.00" step="0.01" oninput="saveDay2Activity()" />
+        <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+          <h4 style="font-size:15px; font-weight:700; color:#93c5fd; margin-bottom:6px;">Parte A — Últimos 30 días: gastos pequeños o "que no cuentan"</h4>
+          <p style="font-size:14.5px; margin-bottom:10px;">Abre el historial de <strong>todas</strong> tus cuentas, tarjetas y billeteras de los últimos 30 días para ver qué salió sin que lo notaras.</p>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="d2-small-sum">Suma aproximada de gastos pequeños o "que no cuentan" en los últimos 30 días ($)</label>
+            <input type="number" id="d2-small-sum" placeholder="0.00" step="0.01" oninput="saveDay2Activity()" />
+          </div>
         </div>
 
-        <p style="margin-top:14px; margin-bottom:6px;">Ahora mira <strong>los últimos 3 meses</strong> para detectar gastos repetitivos que no sean imprescindibles (fuera de alquiler, servicios o comida básica).</p>
-        <label style="margin-bottom:8px;">Tres gastos repetitivos de los últimos 3 meses (anota su monto <strong>mensual</strong> aproximado para reutilizarlo después):</label>
+        <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border-subtle);">
+          <h4 style="font-size:15px; font-weight:700; color:#fcd34d; margin-bottom:6px;">Parte B — Últimos 3 meses: gastos repetitivos</h4>
+          <p style="font-size:14.5px; margin-bottom:10px;">Ahora cambia el foco a <strong>los últimos 3 meses</strong> para detectar gastos repetitivos que no sean imprescindibles (fuera de alquiler, servicios o comida básica). Anota su monto <strong>mensual</strong> aproximado para reutilizarlo después:</p>
 
         <div class="form-grid" style="grid-template-columns: 1.4fr 0.8fr 1.2fr;">
           <input type="text" id="d2-rep1" placeholder="Gasto repetitivo 1 (ej: delivery, café...)" oninput="saveDay2Activity()" />
