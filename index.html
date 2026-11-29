@@ -1380,7 +1380,11 @@
       document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById('view-' + viewId);
       if (target) target.classList.remove('hidden');
-      refreshCrossDayInsights();
+      if (viewId === 'day3') {
+        calcDay3();
+      } else {
+        refreshCrossDayInsights();
+      }
       persist();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1657,7 +1661,7 @@
       }
 
       renderExpenses();
-      refreshCrossDayInsights();
+      calcDay3();
       persist();
     }
 
